@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Find your next cybersecurity speaking opportunity. A curated tracker of US conference calls for content, with a Microsoft-friendly lens.">
+  <title>CFP Radar · Your next stage awaits</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="conferences.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to conferences</a>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="CFP Radar home"><span class="brand-mark" aria-hidden="true">◉</span><span>cfp<span class="brand-light">radar</span><span class="brand-dot">.</span></span></a>
+    <div class="workspace-label">YOUR SPEAKING WORKSPACE</div>
+    <nav aria-label="Workspace">
+      <button class="nav-item active" data-page="discover"><span data-icon="grid"></span>Discover conferences<span class="nav-count" id="nav-total">10</span></button>
+      <button class="nav-item" data-page="saved"><span data-icon="bookmark"></span>My shortlist<span class="nav-count" id="nav-saved">0</span></button>
+      <button class="nav-item" data-page="deadlines"><span data-icon="calendar"></span>Deadline planner</button>
+    </nav>
+    <div class="sidebar-rule"></div>
+    <div class="workspace-label">EXPLORE BY FOCUS</div>
+    <nav aria-label="Conference focus" id="focus-nav">
+      <button class="focus-item" data-focus="Identity"><span class="focus-dot identity"></span>Identity & access</button>
+      <button class="focus-item" data-focus="Cloud security"><span class="focus-dot cloud"></span>Cloud security</button>
+      <button class="focus-item" data-focus="Research"><span class="focus-dot research"></span>Security research</button>
+      <button class="focus-item" data-focus="AI security"><span class="focus-dot ai"></span>AI & emerging threats</button>
+      <button class="focus-item" data-focus="Defense"><span class="focus-dot defense"></span>Defense & operations</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="sidebar-tip"><span data-icon="sparkles"></span><strong>Good research deserves<br>a great stage.</strong><p>Find your fit. Share what you know.</p></div>
+      <button class="method-button" id="about-button"><span data-icon="info"></span>About this tracker<span>↗</span></button>
+      <div class="local-label"><span class="tiny-dot"></span>Private by design · Saved on this device</div>
+    </div>
+  </aside>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">Discover</strong></div>
+      <div class="topbar-right"><span class="us-badge">US EVENTS ONLY</span><span class="avatar" aria-label="Personal workspace">YOU</span></div>
+    </header>
+    <main id="main">
+      <div class="page-heading">
+        <div><div class="eyebrow"><span class="tiny-dot"></span>LESS SEARCHING. MORE SPEAKING.</div><h1 id="page-title">Your next stage awaits<span>.</span></h1><p id="page-description">Discover cybersecurity calls for content. Turn your expertise into your next talk.</p></div>
+        <button class="button secondary" id="export-button"><span data-icon="download"></span>Export calendar</button>
+      </div>
+
+      <section class="hero-banner" aria-label="Microsoft conference collection">
+        <div class="hero-copy"><div class="hero-kicker"><span class="ms-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>THE MICROSOFT CONNECTION</div><h2>Your expertise. Their ecosystem.</h2><p>From Entra and Azure to the next security breakthrough.<br>Find a stage that speaks your language.</p><button id="microsoft-hero">Explore Microsoft-connected events <span aria-hidden="true">↗</span></button></div>
+        <div class="radar-art" aria-hidden="true"><div class="radar-ring ring-one"></div><div class="radar-ring ring-two"></div><div class="radar-ring ring-three"></div><div class="radar-cross"></div><div class="radar-sweep"></div><span class="radar-point point-one"></span><span class="radar-point point-two"></span><span class="radar-point point-three"></span><div class="radar-center">+</div><span class="radar-caption">SIGNAL FOUND. NEXT STOP: THE STAGE.</span></div>
+      </section>
+
+      <section class="stats" aria-label="Conference summary">
+        <button class="stat" data-stat="all"><span class="stat-icon lavender" data-icon="globe"></span><span><span class="stat-label">Conferences on the radar</span><strong id="stat-all">10</strong></span><span class="stat-detail">Across the U.S.</span></button>
+        <button class="stat" data-stat="open"><span class="stat-icon mint" data-icon="mic"></span><span><span class="stat-label">Accepting submissions</span><strong id="stat-open">0</strong></span><span class="stat-detail green">Find your opening ↗</span></button>
+        <button class="stat" data-stat="soon"><span class="stat-icon peach" data-icon="clock"></span><span><span class="stat-label">Closing in 30 days</span><strong id="stat-soon">0</strong></span><span class="stat-detail">Time to polish that abstract</span></button>
+      </section>
+
+      <section class="discovery" aria-label="Conference explorer">
+        <div class="section-heading"><h2 id="collection-title">Explore conferences <span id="result-count"></span></h2><span class="curation-note"><span class="tiny-dot"></span>Curated, not crowdsourced</span></div>
+        <div class="filter-row">
+          <label class="search-box"><span data-icon="search"></span><input id="search" type="search" placeholder="Search conferences, topics, or cities..." aria-label="Search conferences, topics, or cities"><kbd>/</kbd></label>
+          <label class="select-wrap"><span class="sr-only">Topic</span><select id="topic"><option value="">All topics</option><option>Identity</option><option>Cloud security</option><option>Research</option><option>AI security</option><option>Defense</option><option>Governance</option></select></label>
+          <label class="microsoft-toggle"><input id="microsoft-filter" type="checkbox"><span class="toggle-track"></span><span class="ms-logo small" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Microsoft-connected</label>
+        </div>
+        <div class="collection-toolbar">
+          <div class="status-tabs" role="group" aria-label="Filter by CFP status">
+            <button class="selected" data-status="all" aria-pressed="true">All events <span id="tab-all"></span></button><button data-status="open" aria-pressed="false">Open <span id="tab-open"></span></button><button data-status="upcoming" aria-pressed="false">Upcoming <span id="tab-upcoming"></span></button><button data-status="closed" aria-pressed="false">Closed <span id="tab-closed"></span></button><button data-status="unverified" aria-pressed="false">Unverified <span id="tab-unverified"></span></button>
+          </div>
+          <div class="sort-and-view"><label><span class="sort-label">Sort:</span> <select id="sort" aria-label="Sort conferences"><option value="deadline">Deadline first</option><option value="event">Event date</option><option value="name">Name A–Z</option></select></label><div class="view-switch" role="group" aria-label="Display"><button id="grid-view" class="selected" aria-label="Grid view" aria-pressed="true"><span data-icon="grid"></span></button><button id="list-view" aria-label="List view" aria-pressed="false"><span data-icon="list"></span></button></div></div>
+        </div>
+        <div class="active-filters" id="active-filters" hidden><span id="filter-summary"></span><button id="clear-filters">Clear filters <span aria-hidden="true">×</span></button></div>
+        <div id="storage-warning" class="notice warning" role="alert" hidden></div>
+        <div id="conference-grid" class="conference-grid" aria-live="polite"></div>
+        <div class="empty-state" id="empty-state" hidden><span data-icon="search"></span><h3 id="empty-title">No signals here. Yet.</h3><p id="empty-description">Try a different search or clear your filters.</p><button class="button secondary" id="empty-reset">Clear filters</button></div>
+      </section>
+      <footer><span><span class="brand-dot">◉</span> A little less tab overload. A lot more opportunity.</span><span>Sources reviewed Dec 9, 2026 <span class="footer-divider">·</span> <button id="sources-button">Data & sources ↗</button></span></footer>
+    </main>
+  </div>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+  <dialog id="about-dialog" aria-labelledby="about-title">
+    <div class="dialog-heading"><div><div class="eyebrow">THE SMALL PRINT, MADE CLEAR</div><h2 id="about-title">A better signal. Not a crystal ball.</h2></div><button class="icon-button close-dialog" aria-label="Close about dialog"><span data-icon="close"></span></button></div>
+    <div class="about-body"><p>CFP Radar is a curated starting point for speaking at <strong>U.S.-based cybersecurity conferences</strong>. The collection covers announced 2027 events and a clearly labeled watchlist of U.S. conference series whose next dates are not verified. It was researched on <strong>December 9, 2026</strong>. ISC / ISC West is included by request for cyber/physical security topics and is separate from ISC2 Security Congress.</p><h3>Dates you can understand</h3><p>Open means the organizer was accepting proposals when reviewed. Known deadlines close automatically as time passes. Open calls without a published deadline become “Recheck CFP” after 30 days; upcoming calls become unverified when their announced opening period has passed. Unannounced calls are never presented as open. This page does not poll conference websites or send notifications.</p><h3>Microsoft-connected, not necessarily Microsoft-run</h3><p>This filter includes Microsoft-organized BlueHat and Security Days, Microsoft-focused TEC and TechMentor, identity-focused HIP, and community-run BSides Seattle at Microsoft's campus. Security Days is a possible match to an ambiguous event name; its verified Dallas edition was invitation-only, not a public CFP. Identity and cloud conferences can be relevant to Microsoft work without being Microsoft-centric.</p><h3>Your shortlist stays yours</h3><p>Bookmarks, proposal progress, and notes are stored only in this browser on this device. No account, analytics, or external fonts. Clearing browser data clears your tracking. Calendar exports contain known future CFP deadlines in the current filtered results, with a one-day calendar reminder; your calendar app controls notifications. Date-only deadlines are all-day reminders, not claimed cutoff times.</p><h3>Always check before submitting</h3><p>Organizers may change deadlines and eligibility. Each conference has source links, a review date, and an explanation of what is known. A CFP link may require signing in. Some information was verified through indexed official pages where direct access was blocked; those entries say so. Identiverse's date comes from its organizer's announcement; its cutoff time was not published.</p><button class="button primary close-dialog">Back to discovering</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
