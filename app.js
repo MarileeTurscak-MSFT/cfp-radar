@@ -47,7 +47,7 @@ function readTracking() {
     tracking = restored;
   } catch (error) {
     storageError = "Your saved tracking could not be loaded. Existing browser data has not been overwritten. This session's edits will not be saved; check browser storage permissions or restore your browser data.";
-    console.error("CFP Radar could not load browser tracking:", error);
+    console.error("Security Conference CFPs could not load browser tracking:", error);
   }
 }
 
@@ -61,7 +61,7 @@ function persist(next) {
     tracking = next;
     return true;
   } catch (error) {
-    console.error("CFP Radar could not save browser tracking:", error);
+    console.error("Security Conference CFPs could not save browser tracking:", error);
     $("#storage-warning").textContent = "Your changes could not be saved. Browser storage may be disabled or full. Existing saved tracking is unchanged.";
     $("#storage-warning").hidden = false;
     toast("Could not save. Check browser storage permissions.");
@@ -163,7 +163,7 @@ function render() {
   $("#nav-total").textContent = data.length;
   $("#nav-saved").textContent = data.filter((conference) => trackFor(conference.id).saved).length;
   const pageTitles = {
-    discover: ["Discover", "U.S. cybersecurity conference CFPs", "Check submission deadlines, find open calls, and track the conferences you want to speak at.", "Conference CFPs"],
+    discover: ["Discover", "Security Conference CFPs", "Track U.S. cybersecurity conference calls for papers and speakers, submission deadlines, and your proposals.", "Conference CFPs"],
     saved: ["My shortlist", "Saved conferences", "Review the conferences you saved, update your proposal status, and keep submission notes.", "Your saved conferences"],
     deadlines: ["Deadline planner", "CFP submission deadlines", "Review published deadlines. Listings without a confirmed deadline are marked separately.", "Conference deadlines"]
   };
@@ -288,7 +288,7 @@ function foldCalendarLine(line) {
 function buildCalendar(conferences, now = new Date()) {
   const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
   const events = conferences.filter((conference) => getStatus(conference, now) === "open" && conference.deadlineDate);
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CFP Radar//US Security Conference Deadlines//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:CFP Radar deadlines"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Security Conference CFPs//US Security Conference Deadlines//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Security Conference CFPs"];
   for (const conference of events) {
     lines.push("BEGIN:VEVENT", `UID:${conference.id}-cfp@cfpradar.local`, `DTSTAMP:${stamp}`);
     if (conference.deadline) {
@@ -318,7 +318,7 @@ function exportCalendar() {
   const url = URL.createObjectURL(new Blob([calendar.text], { type: "text/calendar;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "cfp-radar-deadlines.ics";
+  link.download = "security-conference-cfps.ics";
   document.body.append(link);
   link.click();
   link.remove();

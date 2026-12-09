@@ -146,7 +146,7 @@ class DashboardTests(unittest.TestCase):
             self.page.locator("#export-button").click()
         downloaded = download.value
         text = Path(downloaded.path()).read_text(encoding="utf-8")
-        self.assertEqual(downloaded.suggested_filename, "cfp-radar-deadlines.ics")
+        self.assertEqual(downloaded.suggested_filename, "security-conference-cfps.ics")
         self.assertEqual(text.count("BEGIN:VEVENT"), 2)
         self.assertIn("DTSTART:20261215T075900Z", text)
         self.assertIn("DTSTART;VALUE=DATE:20270111", text)
