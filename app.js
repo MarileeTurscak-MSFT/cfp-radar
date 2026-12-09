@@ -130,7 +130,7 @@ function card(conference) {
     <div class="tags">${conference.tags.slice(0, 3).map((tag) => `<span class="tag">${escapeHTML(tag)}</span>`).join("")}</div>
     ${conference.microsoft ? `<div class="ms-connection">${msLogo()}${escapeHTML(conference.microsoft)}</div>` : ""}
     <div class="card-dates"><div class="date-row"><span class="date-caption">${icon("calendar")}Conference</span><span class="date-value">${eventDate(conference)}</span></div><div class="date-row"><span class="date-caption">${icon("clock")}CFP deadline</span><span class="date-value ${urgent ? "urgent" : ""}">${deadlineText(conference)}${urgent ? `<span class="deadline-left">${remaining}</span>` : ""}</span></div></div>
-    <div class="card-footer"><span class="${saved.progress !== "Not started" ? "progress-label" : ""}">${saved.progress !== "Not started" ? escapeHTML(saved.progress) : `Reviewed ${formatDate(conference.reviewed)}`}</span><button data-detail="${conference.id}">View opportunity <span aria-hidden="true">↗</span></button></div>
+    <div class="card-footer"><span class="${saved.progress !== "Not started" ? "progress-label" : ""}">${saved.progress !== "Not started" ? escapeHTML(saved.progress) : `Reviewed ${formatDate(conference.reviewed)}`}</span><button data-detail="${conference.id}">View CFP details <span aria-hidden="true">↗</span></button></div>
   </article>`;
 }
 
@@ -163,13 +163,13 @@ function render() {
   $("#nav-total").textContent = data.length;
   $("#nav-saved").textContent = data.filter((conference) => trackFor(conference.id).saved).length;
   const pageTitles = {
-    discover: ["Discover", "Your next stage awaits", "Discover cybersecurity calls for content. Turn your expertise into your next talk.", "Explore conferences"],
-    saved: ["My shortlist", "Big ideas. Short list", "Your saved opportunities, proposal progress, and next steps. All in one place.", "Your saved conferences"],
-    deadlines: ["Deadline planner", "Make your next deadline", "Known CFP deadlines first. Unannounced dates stay visible, never guessed.", "Plan your submissions"]
+    discover: ["Discover", "U.S. cybersecurity conference CFPs", "Check submission deadlines, find open calls, and track the conferences you want to speak at.", "Conference CFPs"],
+    saved: ["My shortlist", "Saved conferences", "Review the conferences you saved, update your proposal status, and keep submission notes.", "Your saved conferences"],
+    deadlines: ["Deadline planner", "CFP submission deadlines", "Review published deadlines. Listings without a confirmed deadline are marked separately.", "Conference deadlines"]
   };
   const [breadcrumb, title, description, collection] = pageTitles[state.page];
   $("#breadcrumb").textContent = breadcrumb;
-  $("#page-title").innerHTML = `${title}<span>.</span>`;
+  $("#page-title").textContent = title;
   $("#page-description").textContent = description;
   $("#collection-title").firstChild.textContent = `${collection} `;
   $$(".nav-item").forEach((button) => {
@@ -214,7 +214,7 @@ function render() {
   $("#result-count").textContent = visibleConferences.length;
   const hasFilters = Boolean(state.search || state.topic || state.microsoft || state.status !== "all" || state.soon);
   $("#active-filters").hidden = !hasFilters;
-  $("#filter-summary").textContent = [state.search && `Search: ${state.search}`, state.topic, state.microsoft && "Microsoft-connected", state.status !== "all" && `Status: ${state.status}`, state.soon && "Closing within 30 days"].filter(Boolean).join(" · ");
+  $("#filter-summary").textContent = [state.search && `Search: ${state.search}`, state.topic, state.microsoft && "Microsoft-related", state.status !== "all" && `Status: ${state.status}`, state.soon && "Closing within 30 days"].filter(Boolean).join(" · ");
   const list = state.view === "list" || state.page === "deadlines";
   $("#conference-grid").classList.toggle("list", list);
   $("#grid-view").classList.toggle("selected", !list);
@@ -224,9 +224,9 @@ function render() {
   $("#conference-grid").innerHTML = (state.page === "deadlines" && visibleConferences.length ? '<p class="planner-intro">Only published dates can be exported. Calls without an exact deadline need a manual check; closed calls are retained for context.</p>' : "") + visibleConferences.map(card).join("");
   $("#empty-state").hidden = visibleConferences.length > 0;
   const emptySaved = state.page === "saved" && !data.some((conference) => trackFor(conference.id).saved);
-  $("#empty-title").textContent = emptySaved ? "Your next talk starts with a shortlist." : "No signals here. Yet.";
-  $("#empty-description").textContent = emptySaved ? "Bookmark a conference in Discover to keep it here." : "Try a different search or clear your filters.";
-  $("#empty-reset").textContent = emptySaved ? "Discover conferences" : "Clear filters";
+  $("#empty-title").textContent = emptySaved ? "No saved conferences" : "No matching conferences";
+  $("#empty-description").textContent = emptySaved ? "Use the bookmark button on a conference to save it here." : "Try a different search or clear your filters.";
+  $("#empty-reset").textContent = emptySaved ? "Browse conferences" : "Clear filters";
 }
 
 function toggleSave(id) {
@@ -247,11 +247,11 @@ function showDetails(id) {
   $("#detail-content").innerHTML = `<div class="dialog-heading"><div><div class="conference-logo ${conference.color}" aria-hidden="true">${conference.monogram}</div><div class="eyebrow">${escapeHTML(conference.edition)}</div><h2 id="detail-title">${escapeHTML(conference.name)}</h2><div class="card-location">${icon("pin")}${escapeHTML(conference.venue)} · ${escapeHTML(conference.location)}</div></div><button class="icon-button close-dialog" aria-label="Close conference details">${icon("close")}</button></div>
     <div class="detail-body">${badge(conference)}<p style="margin-top:16px">${escapeHTML(conference.description)}</p>
     <div class="detail-metadata"><div><span>Conference dates</span><strong>${eventDate(conference)}</strong></div><div><span>CFP window</span><strong>${escapeHTML(conference.window)}</strong></div><div><span>Published deadline</span><strong>${escapeHTML(conference.deadlineLabel)}</strong></div>${conference.microsoft ? `<div><span>Microsoft connection</span><strong>${escapeHTML(conference.microsoft)}</strong></div>` : ""}</div>
-    <h3>Know before you submit</h3><p>${escapeHTML(conference.note)}</p>
+    <h3>Submission details</h3><p>${escapeHTML(conference.note)}</p>
     ${status === "recheck" ? '<div class="notice warning">This undated call was reviewed more than 30 days ago. Check the organizer before preparing a submission.</div>' : ""}
     <div class="detail-buttons"><a class="button primary" href="${escapeHTML(conference.cfpUrl)}" target="_blank" rel="noopener noreferrer">${status === "open" ? "Visit submission page" : "Check official CFP page"} ↗</a><a class="button secondary" href="${escapeHTML(conference.url)}" target="_blank" rel="noopener noreferrer">Conference website ↗</a></div>
-    <div class="detail-tracking"><h3>Your speaking workspace</h3><form id="tracking-form" data-id="${id}"><label for="proposal-progress">Proposal progress</label><select id="proposal-progress">${progressOptions.map((option) => `<option${option === saved.progress ? " selected" : ""}>${option}</option>`).join("")}</select><label for="proposal-notes">Private notes</label><textarea id="proposal-notes" maxlength="10000" placeholder="Talk ideas, co-speakers, proposal links, next steps...">${escapeHTML(saved.notes)}</textarea><label class="tracking-save-label"><input type="checkbox" id="detail-saved"${saved.saved ? " checked" : ""}> Keep in my shortlist</label><button class="button primary" type="submit">Save my tracking</button><small>Notes and progress stay in this browser. Changes are saved only when you press Save.</small></form></div>
-    <h3>Go straight to the source</h3><ul class="sources-list">${conference.sources.map((source) => `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} ↗</a></li>`).join("")}</ul><div class="reviewed">Sources reviewed ${formatDate(conference.reviewed, true)}. Curated snapshot, not a live feed. Confirm details with the organizer.</div></div>`;
+    <div class="detail-tracking"><h3>Your submission</h3><form id="tracking-form" data-id="${id}"><label for="proposal-progress">Proposal progress</label><select id="proposal-progress">${progressOptions.map((option) => `<option${option === saved.progress ? " selected" : ""}>${option}</option>`).join("")}</select><label for="proposal-notes">Private notes</label><textarea id="proposal-notes" maxlength="10000" placeholder="Talk ideas, co-speakers, proposal links, next steps...">${escapeHTML(saved.notes)}</textarea><label class="tracking-save-label"><input type="checkbox" id="detail-saved"${saved.saved ? " checked" : ""}> Keep in my shortlist</label><button class="button primary" type="submit">Save notes and progress</button><small>Saved only in this browser when you press Save. Nothing is uploaded.</small></form></div>
+    <h3>Sources</h3><ul class="sources-list">${conference.sources.map((source) => `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)} ↗</a></li>`).join("")}</ul><div class="reviewed">Sources checked ${formatDate(conference.reviewed, true)}. Not updated automatically. Confirm details with the organizer.</div></div>`;
   $("#detail-dialog").showModal();
 }
 
